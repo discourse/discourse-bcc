@@ -26,7 +26,7 @@ describe ::Jobs::BccPost do
       Group.refresh_automatic_groups!
     end
 
-    it "will send messages to each user" do
+    it "sends messages to each user" do
       topic_count = Topic.count
       ::Jobs::BccPost.new.execute(
         user_id: sender.id,
