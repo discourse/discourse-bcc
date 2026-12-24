@@ -52,7 +52,7 @@ describe PostsController do
       expect(json["errors"]).to be_present
     end
 
-    it "succeeds" do
+    it "succeeds with usernames" do
       post "/posts/bcc.json", params: create_params
       expect(Jobs::BccPost.jobs.length).to eq(1)
       expect(response.code).to eq("200")
